@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+.AppleDouble
+__MACOSX/
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.swp
+*~
