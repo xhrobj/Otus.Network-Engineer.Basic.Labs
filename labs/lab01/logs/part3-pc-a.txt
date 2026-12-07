@@ -1,0 +1,161 @@
+C:\>ping 192.168.1.10
+
+Pinging 192.168.1.10 with 32 bytes of data:
+
+Reply from 192.168.1.10: bytes=32 time=14ms TTL=128
+Reply from 192.168.1.10: bytes=32 time=6ms TTL=128
+Reply from 192.168.1.10: bytes=32 time=8ms TTL=128
+Reply from 192.168.1.10: bytes=32 time=6ms TTL=128
+
+Ping statistics for 192.168.1.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 6ms, Maximum = 14ms, Average = 8ms
+
+C:\>ping 192.168.1.2
+
+Pinging 192.168.1.2 with 32 bytes of data:
+
+Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
+Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
+Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
+Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
+
+Ping statistics for 192.168.1.2:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>telnet 192.168.1.2
+Trying 192.168.1.2 ...Open
+        .__       .__           ____ 
+  _____ |__| _____|  |__   ____/_   |
+ /     \|  |/  ___/  |  \_/ __ \|   |
+|  Y Y  \  |\___ \|   Y  \  ___/|   |
+|__|_|  /__/____  >___|  /\___  >___|
+      \/        \/     \/     \/     
+
+
+
+User Access Verification
+
+Password: 
+S1>enable
+Password: 
+S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+S1#show startup-config
+Using 1592 bytes
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname S1
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ ip address 192.168.1.2 255.255.255.0
+!
+banner motd ^C
+        .__       .__           ____ 
+  _____ |__| _____|  |__   ____/_   |
+ /     \|  |/  ___/  |  \_/ __ \|   |
+|  Y Y  \  |\___ \|   Y  \  ___/|   |
+|__|_|  /__/____  >___|  /\___  >___|
+      \/        \/     \/     \/     
+^C
+!
+!
+!
+line con 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line vty 0 4
+ password 7 0822455D0A16
+ logging synchronous
+ login
+ transport input telnet
+line vty 5 15
+ password 7 0822455D0A16
+ logging synchronous
+ login
+ transport input telnet
+!
+!
+!
+!
+end
+
+
+S1#exit
+
+[Connection to 192.168.1.2 closed by foreign host]
+C:\>
