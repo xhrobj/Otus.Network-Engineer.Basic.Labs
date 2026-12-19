@@ -1,0 +1,72 @@
+# S2: базовая настройка, фрагменты фактического журнала
+# Несущественные строки опущены.
+
+C2960 Boot Loader (C2960-HBOOT-M) Version 12.2(25r)FX, RELEASE SOFTWARE (fc4)
+Cisco WS-C2960-24TT (RC32300) processor (revision C0) with 21039K bytes of memory.
+2960-24TT starting...
+Base ethernet MAC Address: 0030.A377.5C1B
+...
+Loading "flash:/2960-lanbasek9-mz.150-2.SE4.bin"...
+########################################################################## [OK]
+...
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4, RELEASE SOFTWARE (fc1)
+...
+cisco WS-C2960-24TT-L (PowerPC405) processor (revision B0) with 65536K bytes of memory.
+Last reset from power-on
+1 Virtual Ethernet interface
+24 FastEthernet interfaces
+2 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+64K bytes of flash-simulated non-volatile configuration memory.
+...
+Press RETURN to get started!
+
+Switch>en
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#no ip domain-lookup
+Switch(config)#hostname S2
+S2(config)#enable secret class
+S2(config)#line console 0
+S2(config-line)#logging synchronous
+S2(config-line)#password cisco
+S2(config-line)#login
+S2(config-line)#exit
+S2(config)#service password-encryption
+S2(config)#line vty 0 15
+S2(config-line)#logging synchronous
+S2(config-line)#password cisco
+S2(config-line)#login
+S2(config-line)#exit
+S2(config)#line vty 0 15
+S2(config-line)#transport input telnet
+S2(config-line)#exit
+S2(config)#interface vlan 1
+S2(config-if)#ip address 192.168.1.12 255.255.255.0
+S2(config-if)#no shutdown
+
+S2(config-if)#
+%LINK-3-UPDOWN: Interface Vlan1, changed state to down
+
+S2(config-if)#exit
+S2(config)#do show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/1        unassigned      YES manual down                  down
+...
+FastEthernet0/6        unassigned      YES manual down                  down
+...
+FastEthernet0/18       unassigned      YES manual down                  down
+...
+GigabitEthernet0/1     unassigned      YES manual down                  down
+GigabitEthernet0/2     unassigned      YES manual down                  down
+Vlan1                  192.168.1.12    YES manual up                    down
+
+S2(config)#end
+S2#
+%SYS-5-CONFIG_I: Configured from console by console
+
+S2#copy running-config startup-config
+Destination filename [startup-config]?
+Building configuration...
+[OK]
+S2#

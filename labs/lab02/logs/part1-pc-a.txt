@@ -1,0 +1,29 @@
+# PC-A: проверка IPv4 и аппаратного адреса
+# Фрагменты ipconfig и ipconfig /all
+# Нерелевантные интерфейсы и поля опущены
+
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Link-local IPv6 Address.........: FE80::204:9AFF:FE3D:ABBE
+   IPv6 Address....................: ::
+   IPv4 Address....................: 192.168.1.1
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+...
+
+C:\>ipconfig /all
+
+FastEthernet0 Connection:(default port)
+
+   Physical Address................: 0004.9A3D.ABBE
+   Link-local IPv6 Address.........: FE80::204:9AFF:FE3D:ABBE
+   IPv6 Address....................: ::
+   IPv4 Address....................: 192.168.1.1
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+...
+C:\>
